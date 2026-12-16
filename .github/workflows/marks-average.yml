@@ -1,0 +1,25 @@
+name: Calculate student average marks
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      student_ids:
+        description: Comma-separated student IDs (leave blank for all students)
+        required: false
+        type: string
+
+jobs:
+  calculate-averages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Calculate and print averages
+        env:
+          STUDENT_IDS: ${{ github.event.inputs.student_ids }}
+        run: python marks_report.py --student-ids "$STUDENT_IDS"
